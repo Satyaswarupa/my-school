@@ -45,7 +45,7 @@ export class AwardsSection {
   protected readonly awards: AwardItem[] = [
     {
       image: figmaAssets.awardImage1,
-      caption: 'Best CBSE school in western region of Maharashtra',
+      caption: 'Best CBSE school in the Western Region of Maharashtra Capitalisation',
       shift: 'translate(4%, -4%) scale(1.1)',
     },
     {

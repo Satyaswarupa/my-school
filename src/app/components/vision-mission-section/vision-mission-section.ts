@@ -78,7 +78,7 @@ export class VisionMissionSection {
       label: 'VALUES',
       labelColor: 'teal',
       description:
-        'Respect · Responsibility · Empathy · Curiosity · Integrity · Excellence · Compassion · Social Awareness - the invisible curriculum behind everything we do.',
+        'Respect - Responsibility - Empathy - Curiosity - Integrity - Excellence - Compassion - Social Awareness - the invisible curriculum behind everything we do.',
     },
   ];
 }

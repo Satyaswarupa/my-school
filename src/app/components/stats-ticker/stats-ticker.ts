@@ -21,7 +21,12 @@ const DEFAULT_BADGES: string[] = [
         @for (badge of [badges(), badges(), badges(), badges(), badges(), badges()]; track $index) {
           <ul class="flex items-center gap-10 pr-10">
             @for (item of badge; track $index) {
-              <li>{{ item }}</li>
+              <li class="flex items-center gap-2.5">
+                @if (bulleted()) {
+                  <span class="bg-brand-orange size-2 shrink-0 rounded-full" aria-hidden="true"></span>
+                }
+                {{ item }}
+              </li>
             }
           </ul>
         }

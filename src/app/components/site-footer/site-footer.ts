@@ -68,7 +68,7 @@ import { figmaAssets } from '../../shared/figma-assets';
                 </button>
               </form>
             </div>
-            <p class="text-base text-[#dedede]">Mon – Sat · 8:00 am – 4:00 pm</p>
+            <p class="text-base text-[#dedede]">Mon - Sat - 8:00 am - 4:00 pm</p>
           </div>
           <div class="flex items-center gap-3">
             <a href="https://www.instagram.com/myschool.wakad?stkn=MXZ3endueW16MTV3aQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -88,7 +88,7 @@ import { figmaAssets } from '../../shared/figma-assets';
         <img [src]="assets.footerDivider" alt="" class="h-px w-full" />
         <div class="flex w-full flex-col items-start justify-between gap-2 text-base text-[#dedede] sm:flex-row sm:items-center">
           <p>© 2026 My School, Wakad. All rights reserved.</p>
-          <p>Wakad &amp; Pimpri · Pune · Maharashtra · India</p>
+          <p>Wakad &amp; Pimpri - Pune - Maharashtra - India</p>
         </div>
       </div>
     </footer>

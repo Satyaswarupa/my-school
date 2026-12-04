@@ -118,14 +118,14 @@ export class FounderSection {
     [
       'But heart of a the teacher can sort them out',
       'And help the child to see',
-      'The potential for goodness he has within',
+      'The potential for greatness he has within',
       'A picture of what he can be',
     ].join('\n'),
     [
       'Her goal is not just to teach knowledge',
       'By filling the box with more parts its putting the pieces together, ',
       'to create the work of art',
-      'The process is painfully slow at times some need more help than the other,each day for a child is work in progress.with assorted shapes and colour ',
+      'The process is painfully slow at times some need more help than the other,each day for a child is work in progress . with assorted shapes and colour ',
     ].join('\n'),
     [
       'First she creates a classroom',
@@ -135,7 +135,7 @@ export class FounderSection {
     ].join('\n'),
     [
       'She knows that the child can achieve much more ………',
-      'Once he feel secured inside,',
+      'When he feel secured inside,',
       'When he is valued and loved and beliefs in himself and he has ',
       'A SENSE OF PRIDE',
     ].join('\n'),
@@ -152,9 +152,9 @@ export class FounderSection {
       'The child discover they joy that comes from learning something new…. ',
       'And his vision grows as he begins to see all the things that he can do .',
       'A picture is formed  more pieces fit an image and the child within….',
-      'With greater strength confidence and a believe that he can win!!!',
+      'With greater strength confidence and a belief that he can win!!!',
       'All because a hero was there in the “heart of a teacher “',
-      'Who cared enabling the child to become much more then he ever imagined or dared',
+      'Who cared enabling the child to become much more than he ever imagined or dared',
     ].join('\n'),
     [
       'A teacher with a heart for he children knows',

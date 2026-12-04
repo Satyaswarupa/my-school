@@ -73,7 +73,7 @@ export class FaqSection {
     {
       question: 'What is the SEWA programme?',
       answer:
-        "SEWA stands for Social Empowerment through Work, Education & Action. It's our community service initiative that builds leadership and civic responsibility through real-world social projects.",
+        "SEWA stands for Social Empowerment through Work Education & Action. It's our community service initiative that builds leadership and civic responsibility through real-world social projects.",
     },
     {
       question: 'What sports does the school offer?',
