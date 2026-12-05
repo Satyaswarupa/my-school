@@ -51,7 +51,7 @@ import { figmaAssets } from '../../shared/figma-assets';
         <div class="flex w-full max-w-[740px] shrink-0 flex-col items-center gap-4 lg:-mt-6 lg:w-[58%] lg:items-start">
           <img
             src="assets/creative/founder.jpg"
-            alt="Dr. Mona Chadda, Founder of My School"
+            alt="Dr. Mona Chadda Founder of My School"
             class="h-auto w-full max-w-[460px] rounded-lg"
           />
           <div class="mt-2 flex w-full max-w-[460px] flex-col items-center">
