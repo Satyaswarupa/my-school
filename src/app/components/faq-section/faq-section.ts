@@ -61,54 +61,104 @@ export class FaqSection {
 
   protected readonly faqs: FaqItem[] = [
     {
-      question: 'At what age does My School accept students?',
-      answer: 'We accept children of age 1 year, 9 months and above.',
-    },
-    {
-      question: 'What are the hours and the schedules?',
+      question: 'What makes My School different from other CBSE schools?',
       answer:
-        'Working hours for Admin Department - (Monday to Saturday) 9:00 AM to 5:00 PM, School Hours - 9:00 AM to 3:00 PM',
+        'My School believes in the holistic 360-degree development of every child. We combine academic excellence with conceptual learning, individual attention, life skills, sports, creativity, emotional well-being and character development. Our approach bridges the gap between traditional schooling and the evolving needs of the modern world.',
     },
     {
-      question: 'What is the teacher student ratio?',
+      question: 'What is the educational philosophy of My School?',
       answer:
-        'We maintain an ideal teacher student ratio. For Pre Primary - 2:20, For Primary - 1:35',
+        'We believe that every child is a story waiting to unfold. Our educational philosophy focuses on nurturing curiosity, creativity, confidence and independent thinking. We encourage children to understand, question, explore and apply knowledge rather than simply memorise information. Our aim is to prepare children not just for examinations, but for life.',
     },
     {
-      question: 'What is My School’s learning/ teaching philosophy and curriculum?',
+      question: 'Which curriculum does My School follow, and which grades are offered?',
       answer:
-        'My School’s Learning Philosophy: Conceptual based, no memorizing, logical reasoning and encourage why-why questioning among young minds. ' +
-        'My School’s Teaching Philosophy: Learn, Lead and Enjoy! Play-way method and theme based teaching. We believe every child should be given adequate opportunities for learning and expanding their wisdom because for us all children are equal but the speed of learning of every child differs. ' +
-        'My School’s Curriculum: CBSE',
+        'My School, Wakad, follows the CBSE curriculum and offers education from Grade 1 to Grade 10. Our curriculum is enriched with innovative teaching methodologies, experiential learning and additional programmes that equip students with essential life skills.',
     },
     {
-      question: 'What are the steps to be followed for admissions?',
+      question: 'What teaching methodologies are followed at My School?',
       answer:
-        'Admission Steps: Online admission form sent on whatsapp number, after submitting successfully the students are activated online and enrolled with us. Once the documents are submitted and payments are made the admission is complete.',
+        'We follow a combination of innovative and meaningful teaching methodologies, including: Question-Based Learning, Theme-Based Learning, Activity-Based Teaching, Experiential Learning, Project-Based Learning, Real-Life Concept Integration. These methodologies make learning engaging, interactive, meaningful and application-oriented.',
     },
     {
-      question: 'Are there active play opportunities to develop gross and fine motor skills?',
+      question: 'How does the school ensure individual attention for every child?',
       answer:
-        'Yes, to develop gross motor skills in children we have Zoomer kits, various activities that develop skills in different ways like how to catch a ball, hand-eye coordination, PE, Yoga and meditation. ' +
-        'To develop fine motor skills, we have activities for after school hours extra help to push start the grip and fine motor skills classes, texture based writing, recognition, follow instructions, sand-pit, wooden based alphabets, clay, kinesthetic clay and many more.',
+        "We recognise that every child has unique strengths, abilities and learning needs. With limited class strength and dedicated educators, we focus on understanding each child's learning requirements, providing individual guidance and encouraging children to develop their full potential. step up programme .",
     },
     {
-      question: 'What is the educational background and qualifications of teachers?',
+      question: 'What is the maximum number of students in each classroom?',
       answer:
-        'Well-trained, Experienced and Certified Teachers/ Montessori tranning / Early child education/ B.ED. IS MANDATORY',
+        'My School maintains a class strength of 35 students per classroom. This allows teachers to provide individual attention, encourage active classroom participation and build meaningful relationships with students.',
     },
     {
-      question: 'Are meals and snacks provided?',
-      answer: 'Yes, for Preschool (Playgroup & Nursery).',
-    },
-    {
-      question: 'Is a transport facility provided?',
-      answer: 'Yes',
-    },
-    {
-      question: 'What are the programmes available at My School?',
+      question: 'How are students assessed?',
       answer:
-        'International and State Level Competitions, Spell Bee, Olympiad, Aryabhatta exams, Annual Gathering, sports week, teachers training and parents session.',
+        'Our assessment approach focuses on understanding, application and overall learning progress rather than memorisation alone. Students are assessed through continuous assessments, written examinations, projects, classroom activities and practical learning experiences.',
+    },
+    {
+      question: 'What additional programmes does My School offer beyond the CBSE curriculum?',
+      answer:
+        'To equip children with skills beyond academics, My School offers: German Language, Financial Literacy, Public Speaking, Robotics and Technology Education, Library Programme, SEWA - Social Empowerment through Work, Education and Action, Leadership Development, Social and Emotional Learning. These programmes help children develop essential skills for an increasingly competitive and evolving world.',
+    },
+    {
+      question: 'How does My School prepare children for the future?',
+      answer:
+        'We prepare children for the future by developing critical thinking, problem-solving abilities, communication skills, technological awareness, financial literacy, creativity, emotional intelligence and adaptability. Alongside these skills, we emphasise strong values, discipline, responsibility and ethical decision-making.',
+    },
+    {
+      question: 'What sports and physical activities are offered at My School?',
+      answer:
+        "Physical education is an integral part of our curriculum. Students receive exposure to a combination of modern and traditional Indian sports with PE teacher and by trained  commandos' , including: Cricket, Football, Pickleball, Mallakhamb, Archery, Rifle Shooting, Lathi-Kathi, Physical Drills. Our sports programme focuses on physical fitness, discipline, teamwork, resilience, confidence and sportsmanship.",
+    },
+    {
+      question: 'What creative and extracurricular activities are available?',
+      answer:
+        'We provide children with opportunities to explore their interests and express their creativity through: Music, Dance, Drama and Theatre, Art and Craft, Drawing and Painting, Science Exhibitions, Cultural Celebrations. These activities encourage imagination, self-expression, confidence and talent development.',
+    },
+    {
+      question: 'Does the school provide counselling and emotional well-being support?',
+      answer:
+        "Yes. At My School, emotional well-being is considered an important aspect of a child's overall development. Student counselling, social skills development and confidence-building activities help children understand their emotions, develop healthy relationships and navigate personal and academic challenges.",
+    },
+    {
+      question: 'Does My School support children with special educational needs?',
+      answer:
+        "My School believes in inclusive education and supports children with mild to moderate special educational needs, subject to an individual assessment and the school's ability to accommodate their requirements. Admission and additional support requirements are determined through discussions with parents, considering the child's individual needs and the resources available within the school.",
+    },
+    {
+      question: 'How does the school develop confidence, leadership and communication skills?',
+      answer:
+        'Students are encouraged to participate in public speaking, classroom discussions, theatre, sports, collaborative projects, leadership opportunities and community initiatives. These experiences help children overcome hesitation, express themselves confidently, take responsibility and develop independent decision-making abilities.',
+    },
+    {
+      question: 'How does My School ensure the safety and security of students?',
+      answer:
+        'My School is committed to providing a safe, secure and child-friendly learning environment. Our campus facilities include: CCTV Surveillance, Medical Support., Safe Play Areas, Well-Ventilated Classrooms, Individual Student Storage Spaces. We believe that a secure and supportive environment is essential for effective learning and healthy development.',
+    },
+    {
+      question: "How does the school communicate with parents regarding their child's progress?",
+      answer:
+        'We believe that education is a collaborative journey between parents, teachers and children. The school maintains communication through a dedicated parent communication app, open-house interactions and parent workshops. These platforms help parents remain informed and actively involved in their child\'s educational journey.',
+    },
+    {
+      question: 'Is school transport available?',
+      answer:
+        'Yes. School transport facilities are available. Parents may contact the school administration for information regarding transport routes, pick-up and drop-off points, charges and availability.',
+    },
+    {
+      question: 'What are the school timings?',
+      answer:
+        'The regular school timings for Grade 1 to Grade 10 are 9:00 a.m. to 3:15 p.m. Any changes in timings due to examinations, special events or school activities are communicated to parents in advance.',
+    },
+    {
+      question: 'What is the admission procedure, and what documents are required?',
+      answer:
+        'Parents interested in seeking admission may contact the school admissions office to understand the admission process, grade-wise seat availability, eligibility criteria and required documentation. The admissions team will guide parents through the necessary formalities.',
+    },
+    {
+      question: 'How can parents schedule a school visit?',
+      answer:
+        'Prospective parents are welcome to schedule a visit to My School, Wakad, to understand our educational philosophy, teaching methodologies, curriculum and campus facilities. Parents may contact the school admissions office or submit an enquiry through the school website to arrange a visit.',
     },
   ];
   protected readonly openIndex = signal<number | null>(0);

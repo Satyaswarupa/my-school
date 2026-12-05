@@ -1,4 +1,4 @@
-﻿import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { figmaAssets } from '../../shared/figma-assets';
 
 @Component({
@@ -23,6 +23,10 @@ import { figmaAssets } from '../../shared/figma-assets';
     @media (min-width: 1024px) {
       .poem-col-expanded {
         contain: size;
+      }
+      /* Let the scrolling poem fill the column down to Read Less rather than keeping the preview's height. */
+      .poem-col-expanded .poem-scroll {
+        max-height: none !important;
       }
     }
   `,
@@ -65,7 +69,7 @@ import { figmaAssets } from '../../shared/figma-assets';
 
           <div
             #poemBox
-            class="flex w-full flex-col gap-2 text-[18px] md:text-[20px] leading-snug font-normal whitespace-pre-line text-[#2a2a2a]"
+            class="flex w-full flex-col gap-2 text-[18px] md:text-[20px] leading-snug lg:leading-[1.41] font-normal whitespace-pre-line text-[#2a2a2a]"
             [class.poem-scroll]="expanded()"
             [style.max-height.px]="expanded() ? collapsedHeight() : null"
             [class.overflow-y-auto]="expanded()"
@@ -73,30 +77,17 @@ import { figmaAssets } from '../../shared/figma-assets';
             [class.flex-1]="expanded()"
             [class.pr-3]="expanded()"
           >
-            @for (stanza of visibleStanzas(); track $index; let last = $last) {
-              <p>
-                {{ stanza }}
-                @if (last && !expanded()) {
-                  <button
-                    type="button"
-                    class="inline-flex cursor-pointer items-center gap-1 font-medium text-black"
-                    (click)="toggleExpanded(poemBox)"
-                  >
-                    Read More →
-                  </button>
-                }
-              </p>
+            @for (stanza of visibleStanzas(); track $index) {
+              <p>{{ stanza }}</p>
             }
           </div>
-          @if (expanded()) {
-            <button
-              type="button"
-              class="inline-flex w-fit cursor-pointer items-center gap-1 text-[18px] font-medium text-black md:text-[20px] lg:mt-auto"
-              (click)="toggleExpanded(poemBox)"
-            >
-              Read Less ←
-            </button>
-          }
+          <button
+            type="button"
+            class="inline-flex w-fit cursor-pointer items-center gap-1 text-[18px] font-medium text-black md:text-[20px] lg:mt-auto lg:mb-2"
+            (click)="toggleExpanded(poemBox)"
+          >
+            {{ expanded() ? 'Read Less ←' : 'Read More →' }}
+          </button>
         </div>
       </div>
     </section>
@@ -110,66 +101,42 @@ export class FounderSection {
 
   protected readonly poemStanzas: string[] = [
     [
-      'A child arrives like……..a mystery box…..',
-      'With puzzle pieces inside .',
-      'Some of the pieces are broken and missing',
-      'And others just seem to hide',
+      'A child arrives like a mystery box,',
+      'With puzzle pieces inside,',
+      'Some are broken, some are missing,',
+      'And others simply hide.',
     ].join('\n'),
     [
-      'But heart of a the teacher can sort them out',
-      'And help the child to see',
-      'The potential for greatness he has within',
-      'A picture of what he can be',
+      'The heart of a teacher brings them together,',
+      'Helping the child to see,',
+      'The hidden potential that lies within,',
+      'And all that the child can be.',
     ].join('\n'),
     [
-      'Her goal is not just to teach knowledge',
-      'By filling the box with more parts its putting the pieces together, ',
-      'to create the work of art',
-      'The process is painfully slow at times some need more help than the other,each day for a child is work in progress . with assorted shapes and colour ',
+      'A teacher does more than impart knowledge,',
+      'She creates a space to grow,',
+      'Where children feel safe, valued and loved,',
+      'And are never afraid to explore.',
     ].join('\n'),
     [
-      'First she creates a classroom',
-      'Where the child can feel safe in the school',
-      'Where he never feels threatened or afraid to try',
-      'And kindness is always the rule',
+      'She nurtures confidence, kindness and courage,',
+      'Teaches responsibility and respect,',
+      'Encourages strengths, embraces weaknesses,',
+      'And sees potential, not just intellect.',
     ].join('\n'),
     [
-      'She knows that the child can achieve much more ………',
-      'When he feel secured inside,',
-      'When he is valued and loved and beliefs in himself and he has ',
-      'A SENSE OF PRIDE',
+      'A teacher with a heart for children',
+      'Knows what teaching is all about.',
+      'She may not have all the answers,',
+      'But on this, she has no doubt.',
     ].join('\n'),
-    [
-      'She models and creates a teaches a good character  and respect one another ,',
-      'How to focus on strength……..next weakness……',
-      'and to encourage each other …..',
-      'She gives the child the freedom he needs……to make choice of its own ',
-      'so he learns to become more responsible ……..and is able to stand alone',
-      'He is taught to be strong and thin for himself As his soul and print heal ',
-      'and the puzzle that ‘s taking shape inside has a much more positive feel .',
-    ].join('\n'),
-    [
-      'The child discover they joy that comes from learning something new…. ',
-      'And his vision grows as he begins to see all the things that he can do .',
-      'A picture is formed  more pieces fit an image and the child within….',
-      'With greater strength confidence and a belief that he can win!!!',
-      'All because a hero was there in the “heart of a teacher “',
-      'Who cared enabling the child to become much more than he ever imagined or dared',
-    ].join('\n'),
-    [
-      'A teacher with a heart for he children knows',
-      'What teaching is all about ……She may have not answered all…… ',
-      'but on this …… she has no doubt …..',
-      'When asked which subject she loved to teach ,',
-      'She answered with a smile',
-      '“its not the subject that matters …….',
-      'Its all about teaching the CHILD”',
-    ].join('\n'),
+    ['When asked which subject she loved to teach,', 'She answered with a smile,'].join('\n'),
+    ["It's not the subject that matters…", "It's all about teaching the CHILD."].join('\n'),
+    '- Dr. Mona Chadda',
   ];
-
   protected readonly previewStanzas = [
-    ...this.poemStanzas.slice(0, 3),
-    this.poemStanzas[3].split('\n').slice(0, 2).join('\n'),
+    ...this.poemStanzas.slice(0, 4),
+    this.poemStanzas[4].split('\n').slice(0, 1).join('\n'),
   ];
 
   protected readonly visibleStanzas = computed(() => (this.expanded() ? this.poemStanzas : this.previewStanzas));

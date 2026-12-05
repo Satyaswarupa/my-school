@@ -35,10 +35,10 @@ const circleHeightPct = (widthPct: number) => (widthPct * 1440) / 1050;
         <div class="flex flex-col items-center gap-3.5 text-center">
           <p class="text-brand-teal-deep text-lg font-medium">Creative Expression</p>
           <h2 class="text-3xl leading-tight font-bold text-black md:text-[40px]">
-            Where Every Child <span class="text-brand-teal-deep">Creates.</span>
+            Where Every Child <span class="text-brand-teal-deep">Creates</span>
           </h2>
           <p class="max-w-[380px] text-base text-[#5e5e5e]">
-            Music, Dance, Drama, Art - every child finds their voice.
+            Through music, dance, drama and art, every child finds their voice.
           </p>
         </div>
 
@@ -89,11 +89,11 @@ const circleHeightPct = (widthPct: number) => (widthPct * 1440) / 1050;
             <p class="text-brand-teal-deep text-lg font-medium">Creative Expression</p>
             <h2 class="text-[40px] leading-tight font-bold text-black">
               Where Every Child<br />
-              <span class="text-brand-teal-deep">Creates.</span>
+              <span class="text-brand-teal-deep">Creates</span>
             </h2>
           </div>
           <p class="max-w-[340px] text-base text-[#5e5e5e]">
-            Music, Dance, Drama, Art - every child finds their voice.
+            Through music, dance, drama and art, every child finds their voice.
           </p>
         </div>
       </div>

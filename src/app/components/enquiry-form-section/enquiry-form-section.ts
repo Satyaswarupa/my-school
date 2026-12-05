@@ -11,6 +11,7 @@ interface EnquiryField {
   type: 'text' | 'tel' | 'email';
   model: 'user_name' | 'user_phone' | 'user_email' | 'grade';
   required: boolean;
+  autocomplete: string;
 }
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error';
@@ -19,8 +20,14 @@ type SubmitStatus = 'idle' | 'sending' | 'success' | 'error';
   selector: 'app-enquiry-form-section',
   imports: [FormsModule],
   template: `
-    <section id="lets-connect" class="flex w-full scroll-mt-24 flex-col items-start gap-10 bg-white px-6 py-10 md:px-12 lg:px-[100px] md:py-16 xl:flex-row xl:items-center xl:justify-between">
-      <div class="flex w-full max-w-[558px] flex-col items-start gap-10">
+    <section id="lets-connect" class="flex w-full scroll-mt-24 flex-col items-center gap-10 bg-white px-6 py-10 md:px-12 lg:px-[100px] md:py-16 xl:flex-row xl:items-center xl:justify-between xl:gap-16">
+      <img
+        src="assets/creative/school-bag.png"
+        alt=""
+        class="order-last h-[320px] w-[280px] max-w-full shrink-0 object-contain object-center mix-blend-multiply md:h-[440px] md:w-[360px] xl:order-first xl:h-[600px] xl:w-[460px]"
+      />
+
+      <div class="flex w-full max-w-[640px] flex-col items-start gap-8 xl:self-stretch">
         <div class="flex flex-col items-start gap-3.5">
           <div class="flex items-center gap-3">
             <span class="h-px w-[46px] bg-[#007381]"></span>
@@ -31,29 +38,39 @@ type SubmitStatus = 'idle' | 'sending' | 'success' | 'error';
           </h2>
         </div>
 
-        <form #enquiryForm="ngForm" class="flex w-full flex-col items-center gap-10" (ngSubmit)="submit(enquiryForm)">
-          <div class="flex w-full flex-col items-start gap-2.5">
+        <form
+          #enquiryForm="ngForm"
+          class="flex w-full flex-col gap-6 rounded-2xl border border-[#e6e6e6] bg-white p-6 shadow-[0_12px_40px_rgba(12,26,29,0.08)] md:p-8 xl:flex-1 xl:p-10"
+          (ngSubmit)="submit(enquiryForm)"
+        >
+          <div class="grid w-full grid-cols-1 gap-5 md:grid-cols-2 xl:flex-1 xl:content-evenly xl:gap-x-6 xl:gap-y-6">
             @for (field of fields; track field.model) {
-              <label class="flex w-full flex-col items-start gap-2">
-                <span class="text-brand-teal text-[18px] md:text-[20px] font-medium">{{ field.label }}</span>
+              <label class="flex w-full flex-col gap-2">
+                <span class="text-[15px] font-medium text-[#2a2a2a]">
+                  {{ field.label }}
+                  @if (field.required) {
+                    <span class="text-brand-orange">*</span>
+                  }
+                </span>
                 <input
                   [type]="field.type"
                   [placeholder]="field.placeholder"
                   [name]="field.model"
                   [required]="field.required"
+                  [attr.autocomplete]="field.autocomplete"
                   [(ngModel)]="formData[field.model]"
-                  class="w-full border-0 border-b border-[#d9d9d9] pb-2 text-[16px] md:text-[18px] text-[#474747] outline-none focus:border-brand-teal"
+                  class="h-12 w-full rounded-lg border xl:h-14 border-[#d9d9d9] bg-[#fafafa] px-4 text-[16px] text-[#2a2a2a] outline-none transition-colors placeholder:text-[#9a9a9a] focus:border-brand-teal focus:bg-white focus:ring-2 focus:ring-brand-teal/15"
                 />
               </label>
             }
           </div>
 
           @if (status() === 'success') {
-            <p class="text-brand-teal w-full text-base font-medium">
+            <p class="text-brand-teal w-full rounded-lg bg-brand-teal/5 px-4 py-3 text-base font-medium">
               Thanks! Your enquiry has been sent - we'll get back to you shortly.
             </p>
           } @else if (status() === 'error') {
-            <p class="w-full text-base font-medium text-red-600">
+            <p class="w-full rounded-lg bg-red-50 px-4 py-3 text-base font-medium text-red-600">
               Something went wrong sending your enquiry. Please try again in a moment.
             </p>
           }
@@ -61,19 +78,13 @@ type SubmitStatus = 'idle' | 'sending' | 'success' | 'error';
           <button
             type="submit"
             [disabled]="status() === 'sending'"
-            class="bg-brand-orange flex items-center gap-2 self-start rounded px-6 py-3 text-[16px] md:text-[18px] font-medium text-[#f3f3f3] disabled:cursor-not-allowed disabled:opacity-60"
+            class="bg-brand-orange flex h-12 w-full xl:h-14 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 text-[16px] md:text-[18px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {{ status() === 'sending' ? 'Sending…' : 'Submit Your Request' }}
-            <img [src]="assets.telegramIcon" alt="" class="size-6" />
+            <img [src]="assets.telegramIcon" alt="" class="size-5" />
           </button>
         </form>
       </div>
-
-      <img
-        src="assets/creative/school-bag.png"
-        alt=""
-        class="h-[400px] w-[340px] max-w-full shrink-0 self-center object-contain object-center mix-blend-multiply md:h-[520px] md:w-[400px] xl:mr-10 xl:h-[620px] xl:w-[480px]"
-      />
     </section>
   `,
 })
@@ -82,10 +93,10 @@ export class EnquiryFormSection {
   private readonly route = inject(ActivatedRoute);
 
   protected readonly fields: EnquiryField[] = [
-    { label: 'Parents Name', placeholder: 'Enter your name', type: 'text', model: 'user_name', required: true },
-    { label: 'Phone Number', placeholder: 'Enter your mobile number', type: 'tel', model: 'user_phone', required: true },
-    { label: 'Email Address', placeholder: 'Enter your Email Address', type: 'email', model: 'user_email', required: true },
-    { label: 'Grade Applying for', placeholder: 'Enter Grade', type: 'text', model: 'grade', required: false },
+    { label: 'Parents Name', placeholder: 'Enter your name', type: 'text', model: 'user_name', required: true, autocomplete: 'name' },
+    { label: 'Phone Number', placeholder: 'Enter your mobile number', type: 'tel', model: 'user_phone', required: true, autocomplete: 'tel' },
+    { label: 'Email Address', placeholder: 'Enter your Email Address', type: 'email', model: 'user_email', required: true, autocomplete: 'email' },
+    { label: 'Grade Applying for', placeholder: 'Enter Grade', type: 'text', model: 'grade', required: false, autocomplete: 'off' },
   ];
 
   protected formData: Record<EnquiryField['model'], string> = {

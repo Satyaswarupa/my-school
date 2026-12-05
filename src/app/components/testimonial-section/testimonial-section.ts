@@ -26,12 +26,9 @@ const AUTOPLAY_MS = 12000;
       <div class="absolute inset-0 bg-[rgba(94,94,94,0.52)]"></div>
 
       <div class="relative flex w-full max-w-[1239px] flex-col items-start gap-4">
-        <div class="flex flex-col items-start gap-2">
-          <div class="flex items-center gap-3.5">
-            <img [src]="assets.lineShortAlt" alt="" class="h-px w-[46px]" />
-            <span class="text-[18px] md:text-[22px] font-medium text-white">Voices of Trust</span>
-          </div>
-          <img [src]="assets.quote" alt="" class="size-10 md:size-12" />
+        <div class="mb-10 flex items-center gap-3.5 md:mb-12">
+          <img [src]="assets.lineShortAlt" alt="" class="h-px w-[46px]" />
+          <span class="text-[22px] md:text-[28px] font-bold text-white">Voices of Trust</span>
         </div>
 
         <div class="w-full overflow-hidden" aria-live="polite">

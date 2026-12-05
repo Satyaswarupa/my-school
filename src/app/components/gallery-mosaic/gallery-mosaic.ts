@@ -14,7 +14,7 @@ interface GalleryPhoto {
     @if (activeCategory() === 'All') {
       <section class="grid w-full grid-cols-1 gap-2.5 px-2.5 py-2.5 sm:grid-cols-2 lg:grid-cols-3">
         @for (photo of visibleAllPhotos(); track photo.src + photo.category) {
-          <div class="relative aspect-[4/3] overflow-hidden">
+          <div class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none">
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
           </div>
         }
@@ -38,7 +38,7 @@ interface GalleryPhoto {
     } @else if (filteredPhotos().length) {
       <section class="grid w-full grid-cols-1 gap-2.5 px-2.5 py-2.5 sm:grid-cols-2 lg:grid-cols-3">
         @for (photo of filteredPhotos(); track photo.src) {
-          <div class="relative aspect-[4/3] overflow-hidden">
+          <div class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none">
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
           </div>
         }
