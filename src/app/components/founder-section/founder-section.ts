@@ -55,7 +55,7 @@ import { figmaAssets } from '../../shared/figma-assets';
             class="h-auto w-full max-w-[460px] rounded-lg"
           />
           <div class="mt-2 flex w-full max-w-[460px] flex-col items-center">
-            <p class="w-fit border-b-2 border-black pb-1 text-[18px] md:text-[22px] font-bold text-black">Dr. Mona Chadda,</p>
+            <p class="w-fit border-b-2 border-black pb-1 text-[18px] md:text-[22px] font-bold text-black">Dr. Mona Chadda</p>
             <p class="text-base text-black">Founder, My School</p>
           </div>
         </div>
