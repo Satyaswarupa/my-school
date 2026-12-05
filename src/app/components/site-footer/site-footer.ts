@@ -7,8 +7,8 @@ import { figmaAssets } from '../../shared/figma-assets';
   imports: [RouterLink],
   template: `
     <footer class="bg-brand-ink-soft flex w-full flex-col items-start gap-[78px] px-6 py-10 md:px-12 lg:px-[100px] md:py-20">
-      <div class="flex w-full flex-col items-start gap-10 md:grid md:grid-cols-[220px_minmax(0,376px)] md:gap-x-16 xl:flex xl:flex-row xl:items-start xl:gap-[142px]">
-        <div class="flex w-full max-w-[458px] flex-col items-start gap-10 md:col-span-2 xl:self-stretch">
+      <div class="grid w-full grid-cols-1 items-start gap-10 md:grid-cols-[200px_minmax(0,376px)] md:justify-between md:gap-x-16 xl:grid-cols-[minmax(240px,458px)_200px_minmax(300px,376px)] xl:items-stretch xl:gap-x-8">
+        <div class="flex w-full flex-col items-start gap-10 md:col-span-2 xl:col-span-1">
           <div class="flex items-center gap-3">
             <img [src]="assets.logo" alt="My School logo" class="size-[90px] object-cover" />
             <div class="flex items-center overflow-hidden rounded-lg">
@@ -21,7 +21,7 @@ import { figmaAssets } from '../../shared/figma-assets';
             Growing Beyond Expectations.<br />
            A learner-centric CBSE institution serving Pune since 2012.
           </p>
-          <div class="-mt-4 flex flex-col items-start gap-2 text-[14px] leading-6 text-[#dedede] md:text-[16px]">
+          <div class="-mt-4 flex flex-col items-start gap-2 text-[14px] leading-6 text-[#dedede] md:text-[16px] xl:mt-auto">
             <p>
               Sr.no. 85/6A, My School, near Decathlon Wakad,<br />
               Tathawade, Pune, Pimpri-Chinchwad, Maharashtra 411033
@@ -30,7 +30,7 @@ import { figmaAssets } from '../../shared/figma-assets';
           </div>
         </div>
 
-        <div class="flex w-[220px] shrink-0 flex-col items-start gap-10">
+        <div class="flex w-full flex-col items-start gap-10">
           <p class="text-brand-orange w-full text-[18px] md:text-[20px] font-medium">Navigation</p>
           <nav class="flex w-full flex-col items-start gap-5 text-[16px] md:text-[18px] text-[#dedede]">
             @for (link of navLinks; track link.label) {
@@ -45,7 +45,7 @@ import { figmaAssets } from '../../shared/figma-assets';
           </nav>
         </div>
 
-        <div class="flex w-full max-w-[376px] flex-col items-start gap-10 xl:self-stretch">
+        <div class="flex w-full max-w-[376px] flex-col items-start gap-10">
           <p class="text-brand-orange text-[18px] md:text-[20px] font-medium">Blog</p>
           <div class="flex w-full flex-col items-start gap-5">
             <div class="flex w-full flex-col items-start gap-5">
@@ -71,18 +71,18 @@ import { figmaAssets } from '../../shared/figma-assets';
                 </button>
               </form>
             </div>
-            <p class="text-base text-[#dedede]">Mon - Sat - 8:00 am - 4:00 pm</p>
-          </div>
-          <div class="flex items-center gap-3 xl:mt-auto">
-            <a href="https://www.instagram.com/myschool.wakad?stkn=MXZ3endueW16MTV3aQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <img [src]="assets.instagram" alt="" class="size-6" />
-            </a>
-            <a href="https://www.linkedin.com/in/my-school-199915383" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <img [src]="assets.linkedin" alt="" class="size-6" />
-            </a>
-            <a href="https://www.facebook.com/share/1CCBUxHnZy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <img [src]="assets.facebook" alt="" class="size-6" />
-            </a>
+            <p class="text-base text-[#dedede]">Mon - Sat - 9:00 am - 3:00 pm</p>
+            <div class="flex items-center gap-4">
+              <a href="https://www.instagram.com/myschool.wakad?stkn=MXZ3endueW16MTV3aQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex size-6 items-center justify-center transition-opacity hover:opacity-75">
+                <img [src]="assets.instagram" alt="" class="size-6" />
+              </a>
+              <a href="https://www.linkedin.com/in/my-school-199915383" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex size-6 items-center justify-center transition-opacity hover:opacity-75">
+                <img [src]="assets.linkedin" alt="" class="size-6" />
+              </a>
+              <a href="https://www.facebook.com/share/1CCBUxHnZy/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="flex size-6 items-center justify-center transition-opacity hover:opacity-75">
+                <img [src]="assets.facebook" alt="" class="size-6" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

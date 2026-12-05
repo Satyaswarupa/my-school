@@ -46,7 +46,7 @@ interface FaqItem {
             </button>
             <div class="grid w-full transition-[grid-template-rows] duration-300 ease-out" [style.grid-template-rows]="openIndex() === i ? '1fr' : '0fr'">
               <div class="overflow-hidden">
-                <p class="pb-4 text-base whitespace-pre-line text-[#5e5e5e] md:text-lg">{{ faq.answer }}</p>
+                <p class="pb-4 text-base text-[#5e5e5e] md:text-lg">{{ faq.answer }}</p>
               </div>
             </div>
             <img [src]="assets.dividerThin" alt="" class="h-px w-full" />
@@ -67,18 +67,18 @@ export class FaqSection {
     {
       question: 'What are the hours and the schedules?',
       answer:
-        'Working hours for Admin Department - (Monday to Saturday) 9:00 AM to 5:00 PM\n\nSchool Hours - 9:00 AM to 3:00 PM',
+        'Working hours for Admin Department - (Monday to Saturday) 9:00 AM to 5:00 PM, School Hours - 9:00 AM to 3:00 PM',
     },
     {
       question: 'What is the teacher student ratio?',
       answer:
-        'We maintain an ideal teacher student ratio.\n\nFor Pre Primary - 2:20\n\nFor Primary - 1:35',
+        'We maintain an ideal teacher student ratio. For Pre Primary - 2:20, For Primary - 1:35',
     },
     {
       question: 'What is My School’s learning/ teaching philosophy and curriculum?',
       answer:
-        'My School’s Learning Philosophy: Conceptual based, no memorizing, logical reasoning and encourage why-why questioning among young minds.\n\n' +
-        'My School’s Teaching Philosophy: Learn, Lead and Enjoy! Play-way method and theme based teaching. We believe every child should be given adequate opportunities for learning and expanding their wisdom because for us all children are equal but the speed of learning of every child differs.\n\n' +
+        'My School’s Learning Philosophy: Conceptual based, no memorizing, logical reasoning and encourage why-why questioning among young minds. ' +
+        'My School’s Teaching Philosophy: Learn, Lead and Enjoy! Play-way method and theme based teaching. We believe every child should be given adequate opportunities for learning and expanding their wisdom because for us all children are equal but the speed of learning of every child differs. ' +
         'My School’s Curriculum: CBSE',
     },
     {
@@ -89,7 +89,7 @@ export class FaqSection {
     {
       question: 'Are there active play opportunities to develop gross and fine motor skills?',
       answer:
-        'Yes, to develop gross motor skills in children we have Zoomer kits, various activities that develop skills in different ways like how to catch a ball, hand-eye coordination, PE, Yoga and meditation.\n\n' +
+        'Yes, to develop gross motor skills in children we have Zoomer kits, various activities that develop skills in different ways like how to catch a ball, hand-eye coordination, PE, Yoga and meditation. ' +
         'To develop fine motor skills, we have activities for after school hours extra help to push start the grip and fine motor skills classes, texture based writing, recognition, follow instructions, sand-pit, wooden based alphabets, clay, kinesthetic clay and many more.',
     },
     {
