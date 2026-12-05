@@ -1,5 +1,8 @@
-import { Component, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { figmaAssets } from '../../shared/figma-assets';
 
 interface NavLink {
@@ -13,7 +16,7 @@ interface NavLink {
   selector: 'app-site-header',
   imports: [RouterLink],
   template: `
-    <header class="relative flex w-full bg-white items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 md:px-12 lg:px-[100px]">
+    <header class="relative flex w-full bg-white shadow-sm items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 md:px-12 lg:px-[100px]">
       <a routerLink="/" class="flex shrink-0 items-center gap-1" (click)="menuOpen.set(false)">
         <img [src]="assets.logo" alt="My School logo" class="size-10 object-cover sm:size-[50px]" />
         <div class="flex items-center overflow-hidden rounded-lg">
@@ -31,7 +34,7 @@ interface NavLink {
               [class.font-bold]="activeLink() === link.label"
               [class.text-brand-orange]="activeLink() === link.label"
               [class.font-semibold]="activeLink() !== link.label"
-              [class.text-[#2a2a2a]]="activeLink() !== link.label"
+              [class.text-brand-text]="activeLink() !== link.label"
             >
               {{ link.label }}
             </a>
@@ -44,7 +47,7 @@ interface NavLink {
               [class.font-bold]="activeLink() === link.label"
               [class.text-brand-orange]="activeLink() === link.label"
               [class.font-semibold]="activeLink() !== link.label"
-              [class.text-[#2a2a2a]]="activeLink() !== link.label"
+              [class.text-brand-text]="activeLink() !== link.label"
             >
               {{ link.label }}
             </a>
@@ -55,7 +58,7 @@ interface NavLink {
       <div class="flex shrink-0 items-center gap-2">
         <div class="hidden items-end gap-0.5 xl:flex">
           <img [src]="assets.callIconDark" alt="" class="size-4" />
-          <span class="whitespace-nowrap text-sm font-bold" text-[#2a2a2a]>
+          <span class="text-brand-text whitespace-nowrap text-sm font-bold">
             +91-8055000123
           </span>
         </div>
@@ -83,7 +86,7 @@ interface NavLink {
           (click)="menuOpen.set(!menuOpen())"
         >
           @if (menuOpen()) {
-            <svg viewBox="0 0 24 24" class="size-6" text-[#2a2a2a]>
+            <svg viewBox="0 0 24 24" class="text-brand-text size-6">
               <path
                 d="M6 6l12 12M18 6L6 18"
                 stroke="currentColor"
@@ -93,7 +96,7 @@ interface NavLink {
               />
             </svg>
           } @else {
-            <svg viewBox="0 0 24 24" class="size-6" text-[#2a2a2a]>
+            <svg viewBox="0 0 24 24" class="text-brand-text size-6">
               <path
                 d="M4 7h16M4 12h16M4 17h16"
                 stroke="currentColor"
@@ -191,9 +194,27 @@ interface NavLink {
 export class SiteHeader {
   protected readonly assets = figmaAssets;
 
-  readonly activeLink = input('Home');
+  private readonly router = inject(Router);
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  protected readonly activeLink = computed(() => {
+    const path = this.url().split(/[?#]/)[0];
+    return this.navLinks.find((link) => link.routed && link.href === path)?.label ?? '';
+  });
 
   protected readonly menuOpen = signal(false);
+
+  constructor() {
+    // The header is sticky, so anchor jumps (e.g. #lets-connect) must stop below it.
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    inject(ViewportScroller).setOffset(() => [0, host.offsetHeight + 16]);
+  }
 
   protected readonly navLinks: NavLink[] = [
     { label: 'Home', href: '/', routed: true },

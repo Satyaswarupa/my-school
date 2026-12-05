@@ -1,13 +1,10 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
-import { SiteHeader } from '../site-header/site-header';
 import { figmaAssets } from '../../shared/figma-assets';
 
 @Component({
   selector: 'app-hero-section',
-  imports: [SiteHeader],
+  imports: [],
   template: `
-    <app-site-header class="block w-full" />
-
     <section class="relative h-[500px] w-full overflow-hidden md:h-[736px]">
       <video
         #heroVideo

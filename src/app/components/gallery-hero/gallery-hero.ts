@@ -1,15 +1,12 @@
 import { Component } from '@angular/core';
-import { SiteHeader } from '../site-header/site-header';
 import { figmaAssets } from '../../shared/figma-assets';
 
 @Component({
   selector: 'app-gallery-hero',
-  imports: [SiteHeader],
+  imports: [],
   template: `
     <section class="relative overflow-hidden bg-white">
-      <img [src]="assets.galleryHeroTexture" alt="" class="pointer-events-none absolute inset-x-0 top-10 h-[313px] w-full object-cover opacity-10" />
-
-      <app-site-header activeLink="Gallery" class="relative" />
+      <img [src]="assets.galleryHeroTexture" alt="" class="pointer-events-none absolute inset-x-0 top-0 h-[313px] w-full object-cover opacity-10" />
 
       <div class="relative flex flex-col items-start gap-3.5 px-6 pt-10 pb-16 md:px-12 lg:px-[100px]">
         <div class="flex flex-col items-start gap-3.5">

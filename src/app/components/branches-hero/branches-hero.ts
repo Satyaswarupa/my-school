@@ -1,15 +1,12 @@
 import { Component } from '@angular/core';
-import { SiteHeader } from '../site-header/site-header';
 import { figmaAssets } from '../../shared/figma-assets';
 
 @Component({
   selector: 'app-branches-hero',
-  imports: [SiteHeader],
+  imports: [],
   template: `
     <section class="relative overflow-hidden bg-white">
-      <img [src]="assets.branchesHeroTexture" alt="" class="pointer-events-none absolute inset-x-0 top-10 h-[313px] w-full object-cover opacity-5" />
-
-      <app-site-header activeLink="Our Branches" class="relative" />
+      <img [src]="assets.branchesHeroTexture" alt="" class="pointer-events-none absolute inset-x-0 top-0 h-[313px] w-full object-cover opacity-5" />
 
       <div class="relative flex flex-col items-start gap-3.5 px-6 pt-10 pb-16 md:px-12 lg:px-[100px]">
         <div class="flex items-center gap-3">

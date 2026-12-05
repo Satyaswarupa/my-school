@@ -1,17 +1,14 @@
 import { Component } from '@angular/core';
-import { SiteHeader } from '../site-header/site-header';
 import { figmaAssets } from '../../shared/figma-assets';
 
 @Component({
   selector: 'app-admissions-hero',
-  imports: [SiteHeader],
+  imports: [],
   template: `
     <section class="relative overflow-hidden bg-white">
-      <p class="pointer-events-none absolute top-[110px] left-[calc(41.67%+58px)] hidden w-[682px] text-[200px] leading-none font-bold whitespace-nowrap text-black/[0.08] select-none md:block">
+      <p class="pointer-events-none absolute top-[20px] left-[calc(41.67%+58px)] hidden w-[682px] text-[200px] leading-none font-bold whitespace-nowrap text-black/[0.08] select-none md:block">
         ADMIT
       </p>
-
-      <app-site-header activeLink="Admissions & Academics" class="relative" />
 
       <div class="relative flex flex-col items-start gap-3.5 px-6 pt-6 pb-4 md:px-12 lg:px-[100px]">
         <div class="flex items-center gap-3">

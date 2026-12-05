@@ -46,7 +46,7 @@ interface FaqItem {
             </button>
             <div class="grid w-full transition-[grid-template-rows] duration-300 ease-out" [style.grid-template-rows]="openIndex() === i ? '1fr' : '0fr'">
               <div class="overflow-hidden">
-                <p class="pb-4 text-base text-[#5e5e5e] md:text-lg">{{ faq.answer }}</p>
+                <p class="pb-4 text-base whitespace-pre-line text-[#5e5e5e] md:text-lg">{{ faq.answer }}</p>
               </div>
             </div>
             <img [src]="assets.dividerThin" alt="" class="h-px w-full" />
@@ -61,47 +61,56 @@ export class FaqSection {
 
   protected readonly faqs: FaqItem[] = [
     {
-      question: 'What board does My School follow?',
-      answer:
-        'We are CBSE-affiliated. Our curriculum integrates conceptual, activity-based, and experiential learning within the CBSE framework to create well-rounded, future-ready learners.',
+      question: 'At what age does My School accept students?',
+      answer: 'We accept children of age 1 year, 9 months and above.',
     },
     {
-      question: 'What makes My School different from other CBSE schools?',
+      question: 'What are the hours and the schedules?',
       answer:
-        "Beyond academics, we offer German language, robotics, financial literacy, public speaking, and our SEWA community service programme - signature initiatives you won't find in a typical CBSE school.",
+        'Working hours for Admin Department - (Monday to Saturday) 9:00 AM to 5:00 PM\n\nSchool Hours - 9:00 AM to 3:00 PM',
     },
     {
-      question: 'What is the SEWA programme?',
+      question: 'What is the teacher student ratio?',
       answer:
-        "SEWA stands for Social Empowerment through Work Education & Action. It's our community service initiative that builds leadership and civic responsibility through real-world social projects.",
+        'We maintain an ideal teacher student ratio.\n\nFor Pre Primary - 2:20\n\nFor Primary - 1:35',
     },
     {
-      question: 'What sports does the school offer?',
+      question: 'What is My School’s learning/ teaching philosophy and curriculum?',
       answer:
-        'Students have access to a dedicated sports ground and structured coaching across a range of athletics and team sports, building fitness, teamwork, and discipline alongside academics.',
+        'My School’s Learning Philosophy: Conceptual based, no memorizing, logical reasoning and encourage why-why questioning among young minds.\n\n' +
+        'My School’s Teaching Philosophy: Learn, Lead and Enjoy! Play-way method and theme based teaching. We believe every child should be given adequate opportunities for learning and expanding their wisdom because for us all children are equal but the speed of learning of every child differs.\n\n' +
+        'My School’s Curriculum: CBSE',
     },
     {
-      question: 'What is the minimum age for admission?',
+      question: 'What are the steps to be followed for admissions?',
       answer:
-        'Children can join our Nursery programme from age 3+. We also admit students directly into LKG, UKG, and Grade 1 onward based on age-appropriate criteria.',
+        'Admission Steps: Online admission form sent on whatsapp number, after submitting successfully the students are activated online and enrolled with us. Once the documents are submitted and payments are made the admission is complete.',
     },
     {
-      question: 'How does the school communicate with parents?',
+      question: 'Are there active play opportunities to develop gross and fine motor skills?',
       answer:
-        'We share regular updates through parent-teacher meetings, a dedicated communication app, and our monthly newsletter covering academics, events, and school announcements.',
+        'Yes, to develop gross motor skills in children we have Zoomer kits, various activities that develop skills in different ways like how to catch a ball, hand-eye coordination, PE, Yoga and meditation.\n\n' +
+        'To develop fine motor skills, we have activities for after school hours extra help to push start the grip and fine motor skills classes, texture based writing, recognition, follow instructions, sand-pit, wooden based alphabets, clay, kinesthetic clay and many more.',
     },
     {
-      question: 'Are scholarships available?',
+      question: 'What is the educational background and qualifications of teachers?',
       answer:
-        'Yes, merit-based and need-based scholarships are available for eligible students. Please contact our admissions office for eligibility criteria and application details.',
+        'Well-trained, Experienced and Certified Teachers/ Montessori tranning / Early child education/ B.ED. IS MANDATORY',
     },
     {
-      question: 'Where is My School located?',
+      question: 'Are meals and snacks provided?',
+      answer: 'Yes, for Preschool (Playgroup & Nursery).',
+    },
+    {
+      question: 'Is a transport facility provided?',
+      answer: 'Yes',
+    },
+    {
+      question: 'What are the programmes available at My School?',
       answer:
-        'Our main campus is in Wakad, Pune, with our original campus in Pimpri. Visit our Branches page for complete addresses and directions to both locations.',
+        'International and State Level Competitions, Spell Bee, Olympiad, Aryabhatta exams, Annual Gathering, sports week, teachers training and parents session.',
     },
   ];
-
   protected readonly openIndex = signal<number | null>(0);
 
   protected toggle(index: number): void {
