@@ -8,7 +8,7 @@ import { figmaAssets } from '../../shared/figma-assets';
   template: `
     <footer class="bg-brand-ink-soft flex w-full flex-col items-start gap-[78px] px-6 py-10 md:px-12 lg:px-[100px] md:py-20">
       <div class="flex w-full flex-col items-start gap-10 md:grid md:grid-cols-[220px_minmax(0,376px)] md:gap-x-16 xl:flex xl:flex-row xl:items-start xl:gap-[142px]">
-        <div class="flex w-full max-w-[458px] flex-col items-start gap-10 md:col-span-2">
+        <div class="flex w-full max-w-[458px] flex-col items-start gap-10 md:col-span-2 xl:self-stretch">
           <div class="flex items-center gap-3">
             <img [src]="assets.logo" alt="My School logo" class="size-[90px] object-cover" />
             <div class="flex items-center overflow-hidden rounded-lg">
@@ -21,10 +21,13 @@ import { figmaAssets } from '../../shared/figma-assets';
             Growing Beyond Expectations.<br />
            A learner-centric CBSE institution serving Pune since 2012.
           </p>
-          <p class="-mt-6 text-[14px] leading-6 text-[#dedede] md:text-[16px]">
-            First School, Dairy Farm Road, Near Softy Junction, Shastri Nagar, Pimpri Colony, Pune,
-            Pimpri-Chinchwad, Maharashtra 411017
-          </p>
+          <div class="-mt-4 flex flex-col items-start gap-2 text-[14px] leading-6 text-[#dedede] md:text-[16px]">
+            <p>
+              Sr.no. 85/6A, My School, near Decathlon Wakad,<br />
+              Tathawade, Pune, Pimpri-Chinchwad, Maharashtra 411033
+            </p>
+            <a href="tel:+918055000123" class="transition-colors hover:text-brand-orange">+91-8055000123</a>
+          </div>
         </div>
 
         <div class="flex w-[220px] shrink-0 flex-col items-start gap-10">
@@ -42,7 +45,7 @@ import { figmaAssets } from '../../shared/figma-assets';
           </nav>
         </div>
 
-        <div class="flex w-full max-w-[376px] flex-col items-start gap-10">
+        <div class="flex w-full max-w-[376px] flex-col items-start gap-10 xl:self-stretch">
           <p class="text-brand-orange text-[18px] md:text-[20px] font-medium">Blog</p>
           <div class="flex w-full flex-col items-start gap-5">
             <div class="flex w-full flex-col items-start gap-5">
@@ -70,7 +73,7 @@ import { figmaAssets } from '../../shared/figma-assets';
             </div>
             <p class="text-base text-[#dedede]">Mon - Sat - 8:00 am - 4:00 pm</p>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 xl:mt-auto">
             <a href="https://www.instagram.com/myschool.wakad?stkn=MXZ3endueW16MTV3aQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <img [src]="assets.instagram" alt="" class="size-6" />
             </a>

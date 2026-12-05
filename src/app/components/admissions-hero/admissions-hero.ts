@@ -11,7 +11,7 @@ import { figmaAssets } from '../../shared/figma-assets';
         ADMIT
       </p>
 
-      <app-site-header variant="light" activeLink="Admissions & Academics" class="relative" />
+      <app-site-header activeLink="Admissions & Academics" class="relative" />
 
       <div class="relative flex flex-col items-start gap-3.5 px-6 pt-6 pb-4 md:px-12 lg:px-[100px]">
         <div class="flex items-center gap-3">

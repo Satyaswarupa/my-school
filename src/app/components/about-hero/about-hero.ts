@@ -12,7 +12,7 @@ import { figmaAssets } from '../../shared/figma-assets';
         ABOUT
       </p>
 
-      <app-site-header variant="light" activeLink="About Us" class="relative" />
+      <app-site-header activeLink="About Us" class="relative" />
 
       <div class="relative flex flex-col items-start gap-5 px-6 pt-10 pb-16 md:px-12 lg:px-[100px]">
         <div class="flex flex-col gap-3.5">

@@ -9,7 +9,7 @@ import { figmaAssets } from '../../shared/figma-assets';
     <section class="relative overflow-hidden bg-white">
       <img [src]="assets.branchesHeroTexture" alt="" class="pointer-events-none absolute inset-x-0 top-10 h-[313px] w-full object-cover opacity-5" />
 
-      <app-site-header variant="light" activeLink="Our Branches" class="relative" />
+      <app-site-header activeLink="Our Branches" class="relative" />
 
       <div class="relative flex flex-col items-start gap-3.5 px-6 pt-10 pb-16 md:px-12 lg:px-[100px]">
         <div class="flex items-center gap-3">

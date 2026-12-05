@@ -6,6 +6,8 @@ import { figmaAssets } from '../../shared/figma-assets';
   selector: 'app-hero-section',
   imports: [SiteHeader],
   template: `
+    <app-site-header class="block w-full" />
+
     <section class="relative h-[500px] w-full overflow-hidden md:h-[736px]">
       <video
         #heroVideo
@@ -17,14 +19,6 @@ import { figmaAssets } from '../../shared/figma-assets';
         aria-hidden="true"
         class="absolute inset-0 size-full object-cover"
       ></video>
-
-      <!-- Top gradient so the nav bar stays legible over bright video frames -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 h-[10%] bg-gradient-to-b from-black/70 via-black/30 to-transparent"
-      ></div>
-
-      <app-site-header class="absolute inset-x-0 top-0 z-10" />
 
       <button
         type="button"

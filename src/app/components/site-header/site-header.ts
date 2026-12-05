@@ -2,8 +2,6 @@ import { Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { figmaAssets } from '../../shared/figma-assets';
 
-export type SiteHeaderVariant = 'overlay' | 'light';
-
 interface NavLink {
   label: string;
   href: string;
@@ -15,7 +13,7 @@ interface NavLink {
   selector: 'app-site-header',
   imports: [RouterLink],
   template: `
-    <header class="relative flex w-full items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 md:px-12 lg:px-[100px]">
+    <header class="relative flex w-full bg-white items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 md:px-12 lg:px-[100px]">
       <a routerLink="/" class="flex shrink-0 items-center gap-1" (click)="menuOpen.set(false)">
         <img [src]="assets.logo" alt="My School logo" class="size-10 object-cover sm:size-[50px]" />
         <div class="flex items-center overflow-hidden rounded-lg">
@@ -29,12 +27,11 @@ interface NavLink {
           @if (link.routed) {
             <a
               [routerLink]="link.href"
-              class="whitespace-nowrap text-[15px]"
+              class="whitespace-nowrap text-[15px] transition-colors hover:text-brand-orange"
               [class.font-bold]="activeLink() === link.label"
               [class.text-brand-orange]="activeLink() === link.label"
               [class.font-semibold]="activeLink() !== link.label"
-              [class.text-white]="activeLink() !== link.label && variant() === 'overlay'"
-              [class.text-[#2a2a2a]]="activeLink() !== link.label && variant() === 'light'"
+              [class.text-[#2a2a2a]]="activeLink() !== link.label"
             >
               {{ link.label }}
             </a>
@@ -43,12 +40,11 @@ interface NavLink {
               [href]="link.href"
               [attr.target]="link.external ? '_blank' : null"
               [attr.rel]="link.external ? 'noopener noreferrer' : null"
-              class="whitespace-nowrap text-[15px]"
+              class="whitespace-nowrap text-[15px] transition-colors hover:text-brand-orange"
               [class.font-bold]="activeLink() === link.label"
               [class.text-brand-orange]="activeLink() === link.label"
               [class.font-semibold]="activeLink() !== link.label"
-              [class.text-white]="activeLink() !== link.label && variant() === 'overlay'"
-              [class.text-[#2a2a2a]]="activeLink() !== link.label && variant() === 'light'"
+              [class.text-[#2a2a2a]]="activeLink() !== link.label"
             >
               {{ link.label }}
             </a>
@@ -58,20 +54,15 @@ interface NavLink {
 
       <div class="flex shrink-0 items-center gap-2">
         <div class="hidden items-end gap-0.5 xl:flex">
-          <img [src]="variant() === 'overlay' ? assets.callIcon : assets.callIconDark" alt="" class="size-4" />
-          <span class="whitespace-nowrap text-sm font-bold" [class.text-white]="variant() === 'overlay'" [class.text-[#2a2a2a]]="variant() === 'light'">
+          <img [src]="assets.callIconDark" alt="" class="size-4" />
+          <span class="whitespace-nowrap text-sm font-bold" text-[#2a2a2a]>
             +91-8055000123
           </span>
         </div>
         <div class="hidden items-center gap-4 xl:flex">
           <a
             href="#"
-            class="whitespace-nowrap rounded border px-5 py-2.5 text-base font-medium"
-            [class.border-2]="variant() === 'overlay'"
-            [class.border-white]="variant() === 'overlay'"
-            [class.border-[#a4a4a4]]="variant() === 'light'"
-            [class.text-white]="variant() === 'overlay'"
-            [class.text-[#2a2a2a]]="variant() === 'light'"
+            class="whitespace-nowrap rounded border border-[#a4a4a4] px-5 py-2.5 text-base font-medium text-[#2a2a2a]"
           >
             Login
           </a>
@@ -92,7 +83,7 @@ interface NavLink {
           (click)="menuOpen.set(!menuOpen())"
         >
           @if (menuOpen()) {
-            <svg viewBox="0 0 24 24" class="size-6" [class.text-white]="variant() === 'overlay'" [class.text-[#2a2a2a]]="variant() === 'light'">
+            <svg viewBox="0 0 24 24" class="size-6" text-[#2a2a2a]>
               <path
                 d="M6 6l12 12M18 6L6 18"
                 stroke="currentColor"
@@ -102,7 +93,7 @@ interface NavLink {
               />
             </svg>
           } @else {
-            <svg viewBox="0 0 24 24" class="size-6" [class.text-white]="variant() === 'overlay'" [class.text-[#2a2a2a]]="variant() === 'light'">
+            <svg viewBox="0 0 24 24" class="size-6" text-[#2a2a2a]>
               <path
                 d="M4 7h16M4 12h16M4 17h16"
                 stroke="currentColor"
@@ -200,7 +191,6 @@ interface NavLink {
 export class SiteHeader {
   protected readonly assets = figmaAssets;
 
-  readonly variant = input<SiteHeaderVariant>('overlay');
   readonly activeLink = input('Home');
 
   protected readonly menuOpen = signal(false);
