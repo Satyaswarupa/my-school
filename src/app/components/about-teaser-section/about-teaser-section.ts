@@ -30,8 +30,7 @@ import { figmaAssets } from '../../shared/figma-assets';
             <p>
               Our approach combines academic excellence with life skills, sports, creativity, emotional well-being,
               and social responsibility. Through concept-based learning, real-life applications, and individual
-              attention, we help children develop the confidence to think independently, communicate effectively,
-              and contribute positively to society.
+              attention...
             </p>
           </div>
           <a routerLink="/about-us" class="flex cursor-pointer items-center gap-4">

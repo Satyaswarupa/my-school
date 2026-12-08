@@ -6,7 +6,7 @@ import { figmaAssets } from '../../shared/figma-assets';
   imports: [],
   template: `
     <section class="relative overflow-hidden bg-white">
-      <img src="assets/gallery/gallery-round-8.jpg" alt="" class="pointer-events-none absolute inset-0 size-full object-cover object-[50%_70%] opacity-10" />
+      <img src="assets/gallery/gallery-29.jpg" alt="" class="pointer-events-none absolute inset-0 size-full object-cover object-[50%_32%] opacity-10" />
       <p class="pointer-events-none absolute top-[calc(13.2vw-90px)] left-[calc(41.67%+21px)] hidden w-[850px] text-[13.9vw] leading-none xl:top-[100px] xl:text-[200px] font-bold whitespace-nowrap text-black/5 select-none md:block">
         ABOUT
       </p>

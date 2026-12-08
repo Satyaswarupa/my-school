@@ -14,7 +14,11 @@ interface GalleryPhoto {
     @if (activeCategory() === 'All') {
       <section class="grid w-full grid-cols-1 gap-2.5 px-2.5 py-2.5 sm:grid-cols-2 lg:grid-cols-3">
         @for (photo of visibleAllPhotos(); track photo.src + photo.category) {
-          <div class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none">
+          <div
+            class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
+            (mouseenter)="hoveredPhoto.set(photo)"
+            (mouseleave)="hoveredPhoto.set(null)"
+          >
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
           </div>
         }
@@ -38,7 +42,11 @@ interface GalleryPhoto {
     } @else if (filteredPhotos().length) {
       <section class="grid w-full grid-cols-1 gap-2.5 px-2.5 py-2.5 sm:grid-cols-2 lg:grid-cols-3">
         @for (photo of filteredPhotos(); track photo.src) {
-          <div class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none">
+          <div
+            class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
+            (mouseenter)="hoveredPhoto.set(photo)"
+            (mouseleave)="hoveredPhoto.set(null)"
+          >
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
           </div>
         }
@@ -61,6 +69,45 @@ interface GalleryPhoto {
         </button>
       </div>
     }
+
+    @if (hoveredPhoto(); as photo) {
+      <div class="hover-preview pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[2px] md:flex">
+        <img
+          [src]="photo.src"
+          [alt]="photo.alt"
+          class="hover-preview-image max-h-[85vh] w-[60vw] rounded-xl object-contain shadow-2xl"
+        />
+      </div>
+    }
+  `,
+  styles: `
+    .hover-preview {
+      animation: preview-fade 200ms ease-out;
+    }
+
+    .hover-preview-image {
+      animation: preview-zoom 250ms ease-out;
+    }
+
+    @keyframes preview-fade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes preview-zoom {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hover-preview,
+      .hover-preview-image {
+        animation: none;
+      }
+    }
   `,
 })
 export class GalleryMosaic {
@@ -68,6 +115,7 @@ export class GalleryMosaic {
 
   readonly activeCategory = input('All');
   protected readonly allPhotosExpanded = signal(false);
+  protected readonly hoveredPhoto = signal<GalleryPhoto | null>(null);
 
   protected readonly videos: { id: string; title: string; embedUrl: SafeResourceUrl }[] = [
     'tEvX8eNk9ZM',

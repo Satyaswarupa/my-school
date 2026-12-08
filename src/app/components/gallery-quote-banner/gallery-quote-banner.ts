@@ -10,7 +10,6 @@ import { figmaAssets } from '../../shared/figma-assets';
       <p class="max-w-[1072px] text-center text-[20px] font-bold text-[#f3f3f3] md:text-[26px] lg:text-[30px]">
         Every photograph here is a memory we are proud to have made together.
       </p>
-      <img [src]="assets.quotesR" alt="" class="size-6 shrink-0" />
     </section>
   `,
 })
