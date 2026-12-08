@@ -9,7 +9,7 @@ import { figmaAssets } from '../../shared/figma-assets';
     <section class="relative flex flex-col items-start overflow-hidden bg-white px-6 py-10 md:px-12 lg:px-[100px] md:py-10">
       <img [src]="assets.rectangleDecor" alt="" class="pointer-events-none absolute top-0 left-0 hidden h-full w-[738px] md:block" />
 
-      <div class="relative flex w-full flex-col gap-10 xl:flex-row xl:items-center xl:gap-[60px]">
+      <div class="relative flex w-full flex-col gap-10 xl:flex-row xl:items-center xl:gap-[60px] xl:max-2xl:items-stretch">
         <div class="flex flex-col gap-10 md:max-w-[560px] xl:w-[542px] xl:shrink-0">
           <div class="flex flex-col gap-3.5">
             <div class="flex items-center gap-3.5">
@@ -30,7 +30,7 @@ import { figmaAssets } from '../../shared/figma-assets';
             <p>
               Our approach combines academic excellence with life skills, sports, creativity, emotional well-being,
               and social responsibility. Through concept-based learning, real-life applications, and individual
-              attention...
+              attention.
             </p>
           </div>
           <a routerLink="/about-us" class="flex cursor-pointer items-center gap-4">
@@ -42,11 +42,11 @@ import { figmaAssets } from '../../shared/figma-assets';
           </a>
         </div>
 
-        <div class="w-full p-[10px] xl:mt-16 xl:ml-auto xl:w-0 xl:max-w-[720px] xl:min-w-0 xl:flex-1 xl:translate-x-4">
+        <div class="w-full p-[10px] xl:mt-16 xl:ml-auto xl:w-0 xl:max-w-[720px] xl:min-w-0 xl:flex-1 xl:translate-x-4 xl:max-2xl:mt-0">
           <img
             [src]="assets.creativeSideImage"
             alt="Students at My School"
-            class="aspect-[3/2] w-full rounded-lg object-cover"
+            class="aspect-[3/2] w-full rounded-lg object-cover xl:max-2xl:aspect-auto xl:max-2xl:h-full xl:max-2xl:object-fill"
           />
         </div>
       </div>

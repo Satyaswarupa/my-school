@@ -16,7 +16,7 @@ interface GalleryPhoto {
         @for (photo of visibleAllPhotos(); track photo.src + photo.category) {
           <div
             class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
-            (mouseenter)="hoveredPhoto.set(photo)"
+            (mouseenter)="showPreview(photo, $event)"
             (mouseleave)="hoveredPhoto.set(null)"
           >
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
@@ -44,7 +44,7 @@ interface GalleryPhoto {
         @for (photo of filteredPhotos(); track photo.src) {
           <div
             class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
-            (mouseenter)="hoveredPhoto.set(photo)"
+            (mouseenter)="showPreview(photo, $event)"
             (mouseleave)="hoveredPhoto.set(null)"
           >
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
@@ -70,12 +70,18 @@ interface GalleryPhoto {
       </div>
     }
 
-    @if (hoveredPhoto(); as photo) {
-      <div class="hover-preview pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[2px] md:flex">
+    @if (hoveredPhoto(); as preview) {
+      <div
+        class="hover-preview pointer-events-none fixed inset-0 z-50 hidden items-center bg-black/30 px-8 md:flex"
+        [class.justify-start]="preview.side === 'left'"
+        [class.justify-center]="preview.side === 'center'"
+        [class.justify-end]="preview.side === 'right'"
+      >
         <img
-          [src]="photo.src"
-          [alt]="photo.alt"
-          class="hover-preview-image max-h-[85vh] w-[60vw] rounded-xl object-contain shadow-2xl"
+          [src]="preview.photo.src"
+          [alt]="preview.photo.alt"
+          class="hover-preview-image max-h-[85vh] w-[50vw] rounded-xl object-contain shadow-2xl"
+          [style.transform-origin]="preview.side"
         />
       </div>
     }
@@ -115,7 +121,14 @@ export class GalleryMosaic {
 
   readonly activeCategory = input('All');
   protected readonly allPhotosExpanded = signal(false);
-  protected readonly hoveredPhoto = signal<GalleryPhoto | null>(null);
+  protected readonly hoveredPhoto = signal<{ photo: GalleryPhoto; side: 'left' | 'center' | 'right' } | null>(null);
+
+  protected showPreview(photo: GalleryPhoto, event: MouseEvent): void {
+    const tile = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const position = (tile.left + tile.width / 2) / window.innerWidth;
+    const side = position < 1 / 3 ? 'left' : position > 2 / 3 ? 'right' : 'center';
+    this.hoveredPhoto.set({ photo, side });
+  }
 
   protected readonly videos: { id: string; title: string; embedUrl: SafeResourceUrl }[] = [
     'tEvX8eNk9ZM',
