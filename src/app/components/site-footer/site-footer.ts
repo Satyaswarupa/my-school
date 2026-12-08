@@ -11,9 +11,9 @@ import { figmaAssets } from '../../shared/figma-assets';
         <div class="flex w-full flex-col items-start gap-10 md:col-span-2 xl:col-span-1">
           <div class="flex items-center gap-3">
             <img [src]="assets.logo" alt="My School logo" class="size-[90px] object-cover" />
-            <div class="flex items-center overflow-hidden rounded-lg">
-              <span class="bg-brand-orange px-[6px] py-[5px] text-[24px] font-bold text-white">MY</span>
-              <span class="bg-brand-teal px-[6px] py-[5px] text-[24px] font-bold text-white">SCHOOL</span>
+            <div class="flex items-center overflow-hidden rounded-md">
+              <span class="bg-brand-orange px-[5px] py-1 text-[20px] font-bold text-white">MY</span>
+              <span class="bg-brand-teal px-[5px] py-1 text-[20px] font-bold text-white">SCHOOL</span>
             </div>
           </div>
           <p class="text-[16px] leading-7 text-[#dedede] md:text-[18px]">

@@ -12,7 +12,10 @@ interface EnquiryField {
   model: 'user_name' | 'user_phone' | 'user_email' | 'grade';
   required: boolean;
   autocomplete: string;
+  options?: string[];
 }
+
+const GRADE_OPTIONS = ['NURSERY', 'LKG', 'UKG', ...Array.from({ length: 10 }, (_, i) => `Grade ${i + 1}`)];
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error';
 
@@ -52,15 +55,43 @@ type SubmitStatus = 'idle' | 'sending' | 'success' | 'error';
                     <span class="text-brand-orange">*</span>
                   }
                 </span>
-                <input
-                  [type]="field.type"
-                  [placeholder]="field.placeholder"
-                  [name]="field.model"
-                  [required]="field.required"
-                  [attr.autocomplete]="field.autocomplete"
-                  [(ngModel)]="formData[field.model]"
-                  class="h-12 w-full rounded-lg border xl:h-14 border-[#d9d9d9] bg-[#fafafa] px-4 text-[16px] text-[#2a2a2a] outline-none transition-colors placeholder:text-[#9a9a9a] focus:border-brand-teal focus:bg-white focus:ring-2 focus:ring-brand-teal/15"
-                />
+                @if (field.options) {
+                  <div class="relative w-full">
+                    <select
+                      [name]="field.model"
+                      [required]="field.required"
+                      [(ngModel)]="formData[field.model]"
+                      class="h-12 w-full cursor-pointer appearance-none rounded-lg border border-[#d9d9d9] bg-[#fafafa] pr-10 pl-4 text-[16px] outline-none transition-colors focus:border-brand-teal focus:bg-white focus:ring-2 focus:ring-brand-teal/15 xl:h-14"
+                      [class.text-[#9a9a9a]]="!formData[field.model]"
+                      [class.text-brand-text]="formData[field.model]"
+                    >
+                      <option value="">Select</option>
+                      @for (option of field.options; track option) {
+                        <option [value]="option" class="text-brand-text">{{ option }}</option>
+                      }
+                    </select>
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[#5e5e5e]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                } @else {
+                  <input
+                    [type]="field.type"
+                    [placeholder]="field.placeholder"
+                    [name]="field.model"
+                    [required]="field.required"
+                    [attr.autocomplete]="field.autocomplete"
+                    [(ngModel)]="formData[field.model]"
+                    class="h-12 w-full rounded-lg border xl:h-14 border-[#d9d9d9] bg-[#fafafa] px-4 text-[16px] text-[#2a2a2a] outline-none transition-colors placeholder:text-[#9a9a9a] focus:border-brand-teal focus:bg-white focus:ring-2 focus:ring-brand-teal/15"
+                  />
+                }
               </label>
             }
           </div>
@@ -96,7 +127,7 @@ export class EnquiryFormSection {
     { label: 'Parents Name', placeholder: 'Enter your name', type: 'text', model: 'user_name', required: true, autocomplete: 'name' },
     { label: 'Phone Number', placeholder: 'Enter your mobile number', type: 'tel', model: 'user_phone', required: true, autocomplete: 'tel' },
     { label: 'Email Address', placeholder: 'Enter your Email Address', type: 'email', model: 'user_email', required: true, autocomplete: 'email' },
-    { label: 'Grade Applying for', placeholder: 'Enter Grade', type: 'text', model: 'grade', required: false, autocomplete: 'off' },
+    { label: 'Grade Applying for', placeholder: 'Select', type: 'text', model: 'grade', required: false, autocomplete: 'off', options: GRADE_OPTIONS },
   ];
 
   protected formData: Record<EnquiryField['model'], string> = {
@@ -119,7 +150,8 @@ export class EnquiryFormSection {
         publicKey: emailjsConfig.publicKey,
       });
       this.status.set('success');
-      form.resetForm();
+      // Reset to empty strings (not null) so the grade dropdown shows "Select" again.
+      form.resetForm({ user_name: '', user_phone: '', user_email: '', grade: '' });
     } catch {
       this.status.set('error');
     }

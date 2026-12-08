@@ -19,13 +19,13 @@ interface NavLink {
     <header class="relative flex w-full bg-white shadow-sm items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 md:px-12 lg:px-[100px]">
       <a routerLink="/" class="flex shrink-0 items-center gap-1" (click)="menuOpen.set(false)">
         <img [src]="assets.logo" alt="My School logo" class="size-10 object-cover sm:size-[50px]" />
-        <div class="flex items-center overflow-hidden rounded-lg">
-          <span class="bg-brand-orange px-[5px] py-[5px] text-sm font-bold text-white sm:text-[18px]">MY</span>
-          <span class="bg-brand-teal px-[5px] py-[5px] text-sm font-bold text-white sm:text-[18px]">SCHOOL</span>
+        <div class="flex items-center overflow-hidden rounded-md">
+          <span class="bg-brand-orange px-1 py-1 text-xs font-bold text-white sm:text-[15px]">MY</span>
+          <span class="bg-brand-teal px-1 py-1 text-xs font-bold text-white sm:text-[15px]">SCHOOL</span>
         </div>
       </a>
 
-      <nav class="hidden items-center gap-8 xl:flex">
+      <nav class="hidden items-center gap-8 xl:ml-auto xl:mr-6 xl:flex">
         @for (link of navLinks; track link.label) {
           @if (link.routed) {
             <a
@@ -56,12 +56,6 @@ interface NavLink {
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
-        <div class="hidden items-end gap-0.5 xl:flex">
-          <img [src]="assets.callIconDark" alt="" class="size-4" />
-          <span class="text-brand-text whitespace-nowrap text-sm font-bold">
-            +91-8055000123
-          </span>
-        </div>
         <div class="hidden items-center gap-4 xl:flex">
           <a
             href="#"
@@ -162,13 +156,6 @@ interface NavLink {
               </a>
             }
           }
-
-          <div class="my-2 flex items-center gap-2 px-3">
-            <img [src]="assets.callIcon" alt="" class="size-4" />
-            <span class="text-sm font-bold text-white">
-              +91-8055000123
-            </span>
-          </div>
 
           <div class="mt-auto flex items-center gap-2 px-3 pt-4 pb-2">
             <a

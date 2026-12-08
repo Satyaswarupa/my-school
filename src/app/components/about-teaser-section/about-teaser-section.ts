@@ -23,12 +23,15 @@ import { figmaAssets } from '../../shared/figma-assets';
           </div>
           <div class="flex flex-col gap-4 text-[18px] md:text-[20px] text-[#3d3d3d] md:text-[#f3f3f3]">
             <p>
-              Established in 2012 in Pimpri and now rooted in Wakad, My School is a learner-centric CBSE
-              institution committed to nurturing confident, compassionate, and future-ready individuals.
+              Established in 2012 in Pimpri and then later moved to Wakad is a learner-centric CBSE institution
+              committed to nurturing confident, compassionate, and future-ready individuals. We believe that every
+              child is unique and deserves an education that goes beyond textbooks.
             </p>
             <p>
-              We believe education is not about memorising facts - it is about understanding life,
-              discovering strengths, and developing the skills needed for the future.
+              Our approach combines academic excellence with life skills, sports, creativity, emotional well-being,
+              and social responsibility. Through concept-based learning, real-life applications, and individual
+              attention, we help children develop the confidence to think independently, communicate effectively,
+              and contribute positively to society.
             </p>
           </div>
           <a routerLink="/about-us" class="flex cursor-pointer items-center gap-4">

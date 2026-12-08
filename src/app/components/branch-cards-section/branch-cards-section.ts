@@ -76,8 +76,8 @@ interface BranchCard {
 export class BranchCardsSection {
   protected readonly cards: BranchCard[] = [
     {
-      theme: 'light',
-      bgColor: 'rgba(238,238,238,0.9)',
+      theme: 'orange',
+      bgColor: 'rgba(243,104,19,0.98)',
       tag: 'Main Campus - Est. 2023',
       titleLine1: 'MY SCHOOL,',
       titleLine2: 'Wakad Campus',
@@ -86,15 +86,15 @@ export class BranchCardsSection {
       phone: '+91-8055000123',
       directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=18.6111205,73.7515798',
       amenities: '- Smart Classrooms   - Library   - CCTV  - Digital Boards',
-      locationIcon: figmaAssets.mdiLocation,
-      callIcon: figmaAssets.callIconTeal,
-      lineIcon: figmaAssets.lineShortAlt,
-      primaryBtnClass: 'bg-brand-orange text-white',
-      secondaryBtnClass: 'border border-black text-black',
+      locationIcon: figmaAssets.mdiLocationWhite,
+      callIcon: figmaAssets.callIconWhite,
+      lineIcon: figmaAssets.lineShortAlt2,
+      primaryBtnClass: 'bg-brand-teal text-white',
+      secondaryBtnClass: 'border border-white text-white',
     },
     {
-      theme: 'orange',
-      bgColor: 'rgba(243,104,19,0.98)',
+      theme: 'light',
+      bgColor: 'rgba(238,238,238,0.9)',
       tag: 'Orignal Campus - Est. 2012',
       titleLine1: 'First School,',
       titleLine2: 'Pimpri Campus',
@@ -103,12 +103,12 @@ export class BranchCardsSection {
       phone: '+91-8087725164',
       directionsUrl:
         'https://www.google.com/maps/dir/?api=1&destination=First+School%2C+Dairy+Farm+Road%2C+Near+Softy+Junction%2C+Shastri+Nagar%2C+Pimpri+Colony%2C+Pune%2C+Maharashtra+411017',
-      amenities: '- Smart Classrooms  - Library   - CCTV   - Digital Boards',
-      locationIcon: figmaAssets.mdiLocationWhite,
-      callIcon: figmaAssets.callIconWhite,
-      lineIcon: figmaAssets.lineShortAlt2,
-      primaryBtnClass: 'bg-brand-teal text-white',
-      secondaryBtnClass: 'border border-white text-white',
+      amenities: '- Smart Classrooms  - Library   - CCTV',
+      locationIcon: figmaAssets.mdiLocation,
+      callIcon: figmaAssets.callIconTeal,
+      lineIcon: figmaAssets.lineShortAlt,
+      primaryBtnClass: 'bg-brand-orange text-white',
+      secondaryBtnClass: 'border border-black text-black',
     },
   ];
 }

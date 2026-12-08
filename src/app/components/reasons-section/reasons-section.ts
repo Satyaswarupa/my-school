@@ -23,7 +23,7 @@ interface Reason {
           <span class="text-[18px] md:text-[22px] font-medium text-white">Why Choose Us</span>
         </div>
         <h2 class="text-[32px] md:text-[40px] lg:text-[48px] leading-tight font-bold text-white">
-          5 Reasons Parents<br />
+          6 Reasons Parents<br />
           <span class="text-brand-orange">Never Look Back</span>
         </h2>
       </div>
@@ -97,33 +97,39 @@ export class ReasonsSection {
   protected readonly reasons: Reason[] = [
     {
       number: '01',
-      segments: [{ text: 'Holistic ' }, { text: '360° Development', accent: 'orange' }],
+      segments: [{ text: 'Holistic ' }, { text: '360 degree Development', accent: 'orange' }],
       description:
-        'Academics, sports, creativity, communication, emotional intelligence, and character - the whole child, not just the exam-taker.',
+        'We focus equally on academics, sports, creativity, communication skills, emotional intelligence, and character development.',
     },
     {
       number: '02',
-      segments: [{ text: 'Conceptual ' }, { text: '& Mindful Teaching' }],
+      segments: [{ text: 'Conceptual & Mindful ' }, { text: 'Teaching Philosophy', accent: 'orange' }],
       description:
-        'Concepts over rote memorisation - mindful methods that help children understand ideas deeply and retain them for life.',
+        'Our teaching methods encourage understanding and application rather than memorisation, helping students build strong conceptual foundations.',
     },
     {
       number: '03',
       segments: [{ text: 'Individual' }, { text: ' Attention', accent: 'orange' }],
       description:
-        'Small class sizes and personalised guidance ensure every child is seen, heard, and supported on their own learning journey.',
+        'With limited class sizes and dedicated educators, every child receives personalised guidance and support.',
     },
     {
       number: '04',
-      segments: [{ text: 'Future-Ready ' }, { text: 'Skills' }],
+      segments: [{ text: 'Future-Ready ' }, { text: 'Skills', accent: 'orange' }],
       description:
-        "Robotics, coding, financial literacy, and German language - practical skills that prepare children for tomorrow's world.",
+        'Students gain exposure to public speaking, financial literacy, robotics, leadership, social responsibility, and technology from an early age.',
     },
     {
       number: '05',
-      segments: [{ text: 'Social ' }, { text: 'Responsibility', accent: 'orange' }],
+      segments: [{ text: 'Continuous Parent & ' }, { text: 'Community Engagement', accent: 'orange' }],
       description:
-        'Through the SEWA programme, students learn empathy and civic duty by giving back to the community they grow up in.',
+        'The school deeply involves parents through workshops, open-house interactions, and community service projects. They view education as a collaborative journey where parents, teachers, and children work closely together to reinforce learning and core values.',
+    },
+    {
+      number: '06',
+      segments: [{ text: 'Social Responsibility & ' }, { text: 'Community Care', accent: 'orange' }],
+      description:
+        'They maintain a small, tight-knit family feel while giving back to society. This includes providing award schemes, scholarships, and free education (including uniforms and shoes) for at least one underprivileged child per class.',
     },
   ];
 }
