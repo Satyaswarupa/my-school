@@ -1,4 +1,4 @@
-﻿import { Component, computed, inject, input, signal } from '@angular/core';
+﻿import { Component, HostListener, computed, inject, input, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 interface GalleryPhoto {
@@ -14,13 +14,14 @@ interface GalleryPhoto {
     @if (activeCategory() === 'All') {
       <section class="grid w-full grid-cols-1 gap-2.5 px-2.5 py-2.5 sm:grid-cols-2 lg:grid-cols-3">
         @for (photo of visibleAllPhotos(); track photo.src + photo.category) {
-          <div
-            class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
-            (mouseenter)="showPreview(photo, $event)"
-            (mouseleave)="hoveredPhoto.set(null)"
+          <button
+            type="button"
+            class="relative block aspect-[4/3] cursor-zoom-in overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
+            [attr.aria-label]="'View ' + photo.alt"
+            (click)="openPreview(photo, $event)"
           >
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
-          </div>
+          </button>
         }
       </section>
     } @else if (activeCategory() === 'Videos') {
@@ -42,13 +43,14 @@ interface GalleryPhoto {
     } @else if (filteredPhotos().length) {
       <section class="grid w-full grid-cols-1 gap-2.5 px-2.5 py-2.5 sm:grid-cols-2 lg:grid-cols-3">
         @for (photo of filteredPhotos(); track photo.src) {
-          <div
-            class="relative aspect-[4/3] overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
-            (mouseenter)="showPreview(photo, $event)"
-            (mouseleave)="hoveredPhoto.set(null)"
+          <button
+            type="button"
+            class="relative block aspect-[4/3] cursor-zoom-in overflow-hidden transition-[scale,box-shadow] duration-300 ease-out hover:z-10 hover:scale-[1.04] hover:shadow-2xl motion-reduce:transition-none"
+            [attr.aria-label]="'View ' + photo.alt"
+            (click)="openPreview(photo, $event)"
           >
             <img [src]="photo.src" [alt]="photo.alt" class="size-full object-cover" />
-          </div>
+          </button>
         }
       </section>
     } @else {
@@ -70,28 +72,45 @@ interface GalleryPhoto {
       </div>
     }
 
-    @if (hoveredPhoto(); as preview) {
+    @if (previewPhoto(); as preview) {
       <div
-        class="hover-preview pointer-events-none fixed inset-0 z-50 hidden items-center bg-black/30 px-8 md:flex"
-        [class.justify-start]="preview.side === 'left'"
-        [class.justify-center]="preview.side === 'center'"
-        [class.justify-end]="preview.side === 'right'"
+        class="photo-preview fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4 md:px-8"
+        [class]="preview.side === 'left' ? 'md:justify-start' : preview.side === 'right' ? 'md:justify-end' : ''"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="preview.photo.alt"
+        (click)="closePreview()"
       >
-        <img
-          [src]="preview.photo.src"
-          [alt]="preview.photo.alt"
-          class="hover-preview-image max-h-[85vh] w-[50vw] rounded-xl object-contain shadow-2xl"
+        <div
+          class="photo-preview-image relative"
           [style.transform-origin]="preview.side"
-        />
+          (click)="$event.stopPropagation()"
+        >
+          <img
+            [src]="preview.photo.src"
+            [alt]="preview.photo.alt"
+            class="block max-h-[85vh] max-w-[92vw] rounded-xl shadow-2xl md:max-w-[50vw]"
+          />
+          <button
+            type="button"
+            class="absolute top-3 right-3 flex size-9 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+            aria-label="Close image"
+            (click)="closePreview()"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="size-5" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
       </div>
     }
   `,
   styles: `
-    .hover-preview {
+    .photo-preview {
       animation: preview-fade 200ms ease-out;
     }
 
-    .hover-preview-image {
+    .photo-preview-image {
       animation: preview-zoom 250ms ease-out;
     }
 
@@ -109,8 +128,8 @@ interface GalleryPhoto {
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hover-preview,
-      .hover-preview-image {
+      .photo-preview,
+      .photo-preview-image {
         animation: none;
       }
     }
@@ -121,13 +140,18 @@ export class GalleryMosaic {
 
   readonly activeCategory = input('All');
   protected readonly allPhotosExpanded = signal(false);
-  protected readonly hoveredPhoto = signal<{ photo: GalleryPhoto; side: 'left' | 'center' | 'right' } | null>(null);
+  protected readonly previewPhoto = signal<{ photo: GalleryPhoto; side: 'left' | 'center' | 'right' } | null>(null);
 
-  protected showPreview(photo: GalleryPhoto, event: MouseEvent): void {
+  protected openPreview(photo: GalleryPhoto, event: MouseEvent): void {
     const tile = (event.currentTarget as HTMLElement).getBoundingClientRect();
     const position = (tile.left + tile.width / 2) / window.innerWidth;
     const side = position < 1 / 3 ? 'left' : position > 2 / 3 ? 'right' : 'center';
-    this.hoveredPhoto.set({ photo, side });
+    this.previewPhoto.set({ photo, side });
+  }
+
+  @HostListener('document:keydown.escape')
+  protected closePreview(): void {
+    this.previewPhoto.set(null);
   }
 
   protected readonly videos: { id: string; title: string; embedUrl: SafeResourceUrl }[] = [

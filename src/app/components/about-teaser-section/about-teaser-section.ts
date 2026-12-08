@@ -42,11 +42,11 @@ import { figmaAssets } from '../../shared/figma-assets';
           </a>
         </div>
 
-        <div class="w-full p-[10px] xl:mt-16 xl:ml-auto xl:w-0 xl:max-w-[720px] xl:min-w-0 xl:flex-1 xl:translate-x-4 xl:max-2xl:mt-0">
+        <div class="w-full p-[10px] xl:mt-16 xl:ml-auto xl:w-0 xl:max-w-[720px] xl:min-w-0 xl:flex-1 xl:translate-x-4 xl:max-2xl:mt-0 xl:max-2xl:self-center">
           <img
             [src]="assets.creativeSideImage"
             alt="Students at My School"
-            class="aspect-[3/2] w-full rounded-lg object-cover xl:max-2xl:aspect-auto xl:max-2xl:h-full xl:max-2xl:object-fill"
+            class="aspect-[3/2] w-full rounded-lg object-cover xl:max-2xl:aspect-[11/9] xl:max-2xl:object-fill"
           />
         </div>
       </div>
