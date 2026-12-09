@@ -45,12 +45,12 @@ export class AwardsSection {
   protected readonly awards: AwardItem[] = [
     {
       image: figmaAssets.awardImage1,
-      caption: 'Best CBSE School in the Western Region of Maharashtra Capitalisation',
+      caption: 'Best CBSE School in the Western Region of Maharashtra',
       shift: 'translate(4%, -4%) scale(1.1)',
     },
     {
       image: figmaAssets.awardImage2,
-      caption: 'Miss Mona Chadda has been awarded as BharatGuild Impact Mentor',
+      caption: 'Dr. Mona Chadda has been awarded as BharatGuild Impact Mentor',
     },
     {
       image: figmaAssets.awardImage3,
